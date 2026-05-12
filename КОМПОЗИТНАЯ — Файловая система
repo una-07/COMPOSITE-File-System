@@ -1,0 +1,56 @@
+#include <iostream>
+#include <vector>
+
+using namespace std;
+
+class Component {
+public:
+    virtual void show() = 0;
+};
+
+class File : public Component {
+
+private:
+    string name;
+
+public:
+
+    File(string n) {
+        name = n;
+    }
+
+    void show() override {
+        cout << name << endl;
+    }
+};
+
+class Folder : public Component {
+
+private:
+    vector<Component*> items;
+
+public:
+
+    void add(Component* c) {
+        items.push_back(c);
+    }
+
+    void show() override {
+
+        for(auto item : items) {
+            item->show();
+        }
+    }
+};
+
+int main() {
+
+    Folder folder;
+
+    folder.add(new File("photo.jpg"));
+    folder.add(new File("music.mp3"));
+
+    folder.show();
+
+    return 0;
+}
